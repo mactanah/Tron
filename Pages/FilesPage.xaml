@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tron.Pages.FilesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Title="Files">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="RootLayout" Padding="20" Spacing="12">
+            <Label Text="Received Files" FontSize="28" FontAttributes="Bold" />
+
+            <SearchBar x:Name="SearchBar" Placeholder="Search files" TextChanged="OnSearchTextChanged" />
+
+            <Picker x:Name="FilterPicker" Title="Filter" SelectedIndexChanged="OnFilterChanged">
+                <Picker.Items>
+                    <x:String>All</x:String>
+                    <x:String>Audio</x:String>
+                    <x:String>Video</x:String>
+                    <x:String>Images</x:String>
+                    <x:String>Documents</x:String>
+                    <x:String>Apps</x:String>
+                    <x:String>Recent</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Picker x:Name="SortPicker" Title="Sort" SelectedIndexChanged="OnFilterChanged">
+                <Picker.Items>
+                    <x:String>Newest</x:String>
+                    <x:String>Name</x:String>
+                    <x:String>Size</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+
+            <Border Style="{StaticResource GlassCard}">
+                <VerticalStackLayout Spacing="8">
+                    <toolkit:MediaElement
+                        x:Name="Player"
+                        HeightRequest="240"
+                        ShouldAutoPlay="False"
+                        ShouldShowPlaybackControls="True" />
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Button Text="Previous" Style="{StaticResource GlassButton}" Clicked="OnPreviousClicked" />
+                        <Button Text="Next" Style="{StaticResource GlassButton}" Clicked="OnNextClicked" />
+                        <Button Text="Stop" Style="{StaticResource GlassButton}" Clicked="OnStopPlayerClicked" />
+                    </HorizontalStackLayout>
+
+                    <Image x:Name="ImagePreview" HeightRequest="260" Aspect="AspectFit" IsVisible="False">
+                        <Image.GestureRecognizers>
+                            <PinchGestureRecognizer PinchUpdated="OnPinchUpdated" />
+                        </Image.GestureRecognizers>
+                    </Image>
+
+                    <HorizontalStackLayout Spacing="8">
+                        <Button Text="Previous Image" Style="{StaticResource GlassButton}" Clicked="OnPreviousImageClicked" />
+                        <Button Text="Next Image" Style="{StaticResource GlassButton}" Clicked="OnNextImageClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <CollectionView x:Name="FilesView" SelectionMode="Single" SelectionChanged="OnFileSelected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource GlassCard}">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding FileName}" FontSize="16" FontAttributes="Bold" />
+                                <Label Text="{Binding SizeText}" FontSize="12" />
+
+                                <HorizontalStackLayout Spacing="8">
+                                    <Button
+                                        Text="Details"
+                                        CommandParameter="{Binding FullPath}"
+                                        Clicked="OnDetailsClicked" />
+
+                                    <Button
+                                        Text="Share"
+                                        CommandParameter="{Binding FullPath}"
+                                        Clicked="OnShareFileClicked" />
+
+                                    <Button
+                                        Text="Delete"
+                                        CommandParameter="{Binding FullPath}"
+                                        Clicked="OnDeleteFileClicked" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
