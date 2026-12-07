@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tron.Pages.QrBackupPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
+    Title="QR Backup">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="RootLayout" Padding="20" Spacing="16">
+            <Label Text="QR Backup" FontSize="28" FontAttributes="Bold" />
+            <Label Text="Use this only if Wi-Fi Direct scanning fails." FontSize="15" />
+
+            <Border Style="{StaticResource GlassCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Show this QR on the receiver" FontSize="16" FontAttributes="Bold" />
+                    <zxing:BarcodeGeneratorView
+                        x:Name="QrView"
+                        BarcodeFormat="QrCode"
+                        HeightRequest="240"
+                        WidthRequest="240" />
+                    <Label x:Name="MyIpLabel" Text="Finding local IP..." FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Scan Receiver QR" Clicked="OnScanClicked" />
+
+            <zxing:CameraBarcodeReaderView
+                x:Name="CameraView"
+                HeightRequest="320"
+                IsVisible="False"
+                BarcodesDetected="OnBarcodesDetected" />
+
+            <Label x:Name="StatusLabel" Text="QR backup is ready." FontSize="14" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
