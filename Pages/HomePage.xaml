@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tron.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Tron">
+
+    <VerticalStackLayout x:Name="RootLayout" Padding="20" Spacing="14">
+        <Label Text="Tron" FontSize="36" FontAttributes="Bold" />
+        <Label Text="Turn Wi-Fi on, open Tron on both devices, then scan." FontSize="15" />
+
+        <Button x:Name="ScanButton" Text="Scan Nearby Trons" Clicked="OnScanClicked" />
+        <Button Text="Share Tron App" Style="{StaticResource GlassButton}" Clicked="OnShareTronClicked" />
+        <Button Text="QR Backup" Style="{StaticResource GlassButton}" Clicked="OnQrBackupClicked" />
+        <Button Text="Group Send" Style="{StaticResource GlassButton}" Clicked="OnGroupSendClicked" />
+
+        <Label x:Name="StatusLabel" Text="Ready." FontSize="14" />
+
+        <CollectionView x:Name="DevicesView" SelectionMode="Multiple" SelectionChanged="OnDeviceSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource GlassCard}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Platform}" FontSize="13" />
+                            <Label Text="{Binding DeviceAddress}" FontSize="12" />
+                            <Button
+                                Text="{Binding FavoriteText}"
+                                CommandParameter="{Binding DeviceAddress}"
+                                Clicked="OnFavoriteClicked" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
