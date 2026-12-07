@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tron.Pages.OnboardingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Welcome">
+
+    <VerticalStackLayout x:Name="RootLayout" Padding="22" Spacing="16">
+        <Label Text="Welcome to Tron" FontSize="32" FontAttributes="Bold" />
+        <Label x:Name="StepLabel" Text="Turn Wi-Fi on. Tron uses Wi-Fi Direct for fast nearby sharing." FontSize="17" />
+
+        <Border Style="{StaticResource GlassCard}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="No hotspot. No internet. No QR code for normal transfers." FontSize="16" />
+                <Label Text="QR is only a backup if scanning fails." FontSize="14" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Button x:Name="NextButton" Text="Next" Clicked="OnNextClicked" />
+        <Button Text="Skip" Style="{StaticResource GlassButton}" Clicked="OnSkipClicked" />
+    </VerticalStackLayout>
+</ContentPage>
