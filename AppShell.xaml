@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Tron.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:Tron.Pages"
+    Shell.FlyoutBehavior="Disabled"
+    Title="Tron">
+
+    <TabBar>
+        <ShellContent Title="Home" Route="HomePage" ContentTemplate="{DataTemplate pages:HomePage}" />
+        <ShellContent Title="Send" Route="SendPage" ContentTemplate="{DataTemplate pages:SendPage}" />
+        <ShellContent Title="Receive" Route="ReceivePage" ContentTemplate="{DataTemplate pages:ReceivePage}" />
+        <ShellContent Title="Files" Route="FilesPage" ContentTemplate="{DataTemplate pages:FilesPage}" />
+        <ShellContent Title="History" Route="HistoryPage" ContentTemplate="{DataTemplate pages:HistoryPage}" />
+        <ShellContent Title="Settings" Route="SettingsPage" ContentTemplate="{DataTemplate pages:SettingsPage}" />
+    </TabBar>
+</Shell>
