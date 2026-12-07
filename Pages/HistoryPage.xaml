@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tron.Pages.HistoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="History">
+
+    <VerticalStackLayout x:Name="RootLayout" Padding="20" Spacing="14">
+        <Label Text="Transfer History" FontSize="28" FontAttributes="Bold" />
+        <Button Text="Clear History" Style="{StaticResource GlassButton}" Clicked="OnClearClicked" />
+
+        <CollectionView x:Name="HistoryView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource GlassCard}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding FileName}" FontSize="16" FontAttributes="Bold" />
+                            <Label Text="{Binding Direction}" FontSize="13" />
+                            <Label Text="{Binding Status}" FontSize="13" />
+                            <Label Text="{Binding Device}" FontSize="12" />
+                            <Label Text="{Binding SizeText}" FontSize="12" />
+                            <Label Text="{Binding DateText}" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
