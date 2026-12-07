@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tron.Pages.ReceivePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Receive">
+
+    <VerticalStackLayout x:Name="RootLayout" Padding="20" Spacing="14">
+        <Label Text="Receive Files" FontSize="28" FontAttributes="Bold" />
+        <Label Text="Tron can receive in the background while the transfer notification is active." FontSize="15" />
+
+        <Button Text="Start Receiving" Clicked="OnStartReceivingClicked" />
+        <Button Text="Stop Receiving" Style="{StaticResource GlassButton}" Clicked="OnStopReceivingClicked" />
+
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="Pause" Style="{StaticResource GlassButton}" Clicked="OnPauseClicked" />
+            <Button Text="Resume" Style="{StaticResource GlassButton}" Clicked="OnResumeClicked" />
+            <Button Text="Cancel" Style="{StaticResource GlassButton}" Clicked="OnCancelClicked" />
+        </HorizontalStackLayout>
+
+        <ProgressBar x:Name="ProgressBar" Progress="0" />
+        <Label x:Name="StatusLabel" Text="Receiver is ready." FontSize="14" />
+        <Label x:Name="SpeedLabel" Text="Speed: 0 MB/s" FontSize="13" />
+        <Label x:Name="EtaLabel" Text="Time left: Calculating..." FontSize="13" />
+    </VerticalStackLayout>
+</ContentPage>
