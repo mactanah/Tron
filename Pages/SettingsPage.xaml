@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tron.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Settings">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="RootLayout" Padding="20" Spacing="14">
+            <Label Text="Settings" FontSize="28" FontAttributes="Bold" />
+
+            <Border Style="{StaticResource GlassCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Profile" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="Display Name" FontSize="15" />
+                    <Entry x:Name="NameEntry" Placeholder="Your Tron name" />
+                    <Button Text="Save Name" Clicked="OnSaveNameClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource GlassCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Appearance" FontSize="18" FontAttributes="Bold" />
+                    <Picker x:Name="ThemePicker" Title="Theme" SelectedIndexChanged="OnThemeChanged">
+                        <Picker.Items>
+                            <x:String>System</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource GlassCard}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Transfer Settings" FontSize="18" FontAttributes="Bold" />
+
+                    <HorizontalStackLayout>
+                        <Label Text="Visible to nearby Trons" VerticalOptions="Center" />
+                        <Switch x:Name="VisibilitySwitch" Toggled="OnVisibilityToggled" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <Label Text="Auto-accept trusted devices" VerticalOptions="Center" />
+                        <Switch x:Name="AutoAcceptSwitch" Toggled="OnAutoAcceptToggled" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <Label Text="Encrypt transfers" VerticalOptions="Center" />
+                        <Switch x:Name="EncryptionSwitch" Toggled="OnEncryptionToggled" />
+                    </HorizontalStackLayout>
+
+                    <Picker x:Name="DuplicatePicker" Title="Duplicate Files" SelectedIndexChanged="OnDuplicateChanged">
+                        <Picker.Items>
+                            <x:String>Rename</x:String>
+                            <x:String>Replace</x:String>
+                            <x:String>Skip</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Picker x:Name="StoragePicker" Title="Storage Location" SelectedIndexChanged="OnStorageChanged">
+                        <Picker.Items>
+                            <x:String>Internal</x:String>
+                            <x:String>External</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Share Tron App" Clicked="OnShareTronClicked" />
+            <Button Text="Enable Transfer Notifications" Style="{StaticResource GlassButton}" Clicked="OnEnableNotificationsClicked" />
+            <Button Text="Allow Background Transfers" Style="{StaticResource GlassButton}" Clicked="OnAllowBackgroundClicked" />
+            <Button Text="Clear Trusted Devices" Style="{StaticResource GlassButton}" Clicked="OnClearTrustedClicked" />
+            <Button Text="Clear Blocked Devices" Style="{StaticResource GlassButton}" Clicked="OnClearBlockedClicked" />
+            <Button Text="Clear Favorite Devices" Style="{StaticResource GlassButton}" Clicked="OnClearFavoritesClicked" />
+            <Button Text="Check for Updates" Style="{StaticResource GlassButton}" Clicked="OnCheckUpdatesClicked" />
+            <Button Text="Disconnect Wi-Fi Direct" Style="{StaticResource GlassButton}" Clicked="OnDisconnectClicked" />
+
+            <Label x:Name="StatusLabel" Text="Local profile only. No account needed." FontSize="14" />
+
+            <Border Style="{StaticResource GlassCard}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="About Tron" FontSize="22" FontAttributes="Bold" />
+                    <Label x:Name="VersionLabel" Text="Version 1.0" FontSize="14" />
+                    <Label Text="Tron is a direct file-sharing app for nearby devices. It uses Wi-Fi Direct for fast local transfers without internet, hotspot setup, or QR codes for normal transfers." FontSize="14" />
+                    <Label Text="QR is only a backup option if nearby scanning fails." FontSize="14" />
+                    <Label Text="Developers" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="Tanah Jeremiah" FontSize="14" />
+                    <Label Text="Tolita Patience" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
