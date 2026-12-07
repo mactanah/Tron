@@ -1,14 +1,13 @@
-name: Build Tron Android APK
+name: Build Tron APK
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Checkout
@@ -28,17 +27,14 @@ jobs:
       - name: Install MAUI Android workload
         run: dotnet workload install maui-android
 
-      - name: Find project
-        run: echo "PROJECT=$(find . -name '*.csproj' | head -n 1)" >> $GITHUB_ENV
-
       - name: Restore
-        run: dotnet restore "$PROJECT"
+        run: dotnet restore Tron.csproj
 
       - name: Build APK
-        run: dotnet publish "$PROJECT" -f net8.0-android -c Release -p:AndroidPackageFormat=apk
+        run: dotnet publish Tron.csproj -f net8.0-android -c Release -p:AndroidPackageFormat=apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Tron-APK
-          path: "**/*.apk"
+          path: bin/Release/net8.0-android/*-Signed.apk
