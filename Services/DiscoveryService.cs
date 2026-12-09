@@ -90,7 +90,7 @@ public class DiscoveryService
 
     public string? GetLocalIpAddress()
     {
-        foreach (var networkInterface in NetworkInterface.GetAllNetworkInterfaces()
+        foreach (var networkInterface in NetworkInterface.GetAllNetworkInterfaces())
         {
             if (networkInterface.OperationalStatus != OperationalStatus.Up)
                 continue;
