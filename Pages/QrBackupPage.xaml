@@ -16,7 +16,7 @@
                     <Label Text="Show this QR on the receiver" FontSize="16" FontAttributes="Bold" />
                     <zxing:BarcodeGeneratorView
                         x:Name="QrView"
-                        BarcodeFormat="QrCode"
+                        Format="QrCode"
                         HeightRequest="240"
                         WidthRequest="240" />
                     <Label x:Name="MyIpLabel" Text="Finding local IP..." FontSize="13" />
