@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using Tron.Pages;
 using Tron.Services;
 using ZXing.Net.Maui;
+using ZXing.Net.Maui.Controls;
 
 namespace Tron;
 
