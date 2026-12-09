@@ -7,6 +7,7 @@
     <SingleProject>true</SingleProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
     <ApplicationTitle>Tron</ApplicationTitle>
     <ApplicationId>com.tron.app</ApplicationId>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
