@@ -34,7 +34,7 @@ public class TronForegroundService : Service
 
         if (Build.VERSION.SdkInt >= BuildVersionCodes.UpsideDownCake)
         {
-            StartForeground(NotificationId, notification, global::Android.Content.PM.ForegroundServiceType.DataSync);
+            StartForeground(NotificationId, notification);
         }
         else
         {
