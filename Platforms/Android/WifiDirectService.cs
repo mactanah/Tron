@@ -204,6 +204,6 @@ public class WifiDirectService : Java.Lang.Object, IWifiDirectService
         }
 
         public void OnSuccess() => _onSuccess();
-        public void OnFailure(int reason) => _onFailure(reason);
+        public void OnFailure(WifiP2pFailureReason reason) => _onFailure((int)reason);
     }
 }
