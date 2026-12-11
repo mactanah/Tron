@@ -45,7 +45,7 @@ public partial class HomePage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await AnimationHelper.AnimateInAsync(RootLayout);
+        RootLayout.Opacity = 1;
 
         if (!_settings.HasSeenOnboarding)
         {
