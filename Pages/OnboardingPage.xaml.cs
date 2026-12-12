@@ -24,7 +24,7 @@ public partial class OnboardingPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await AnimationHelper.AnimateInAsync(RootLayout);
+        RootLayout.Opacity = 1;
     }
 
     private async void OnNextClicked(object sender, EventArgs e)
