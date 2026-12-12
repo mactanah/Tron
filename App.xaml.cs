@@ -14,6 +14,6 @@ public partial class App : Application
             _ => AppTheme.Unspecified
         };
 
-        MainPage = new AppShell();
+        MainPage = new ContentPage { BackgroundColor = Colors.Black, Content = new Label { Text = "Tron test", TextColor = Colors.White, FontSize = 32, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center } };
     }
 }
