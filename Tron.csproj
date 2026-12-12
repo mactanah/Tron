@@ -39,4 +39,8 @@
     <PackageReference Include="ZXing.Net.Maui" Version="0.4.0" />
     <PackageReference Include="ZXing.Net.MAUI.Controls" Version="0.4.0" />
   </ItemGroup>
+<PropertyGroup Condition="'$(Configuration)'=='Release'">
+  <PublishTrimmed>false</PublishTrimmed>
+  <RunAOTCompilation>false</RunAOTCompilation>
+</PropertyGroup>
 </Project>
