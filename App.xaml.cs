@@ -4,7 +4,7 @@ public partial class App : Application
 {
     public App()
     {
-        InitializeComponent();
+        //InitializeComponent();
 
         var theme = Preferences.Get("Theme", "System");
         UserAppTheme = theme switch
